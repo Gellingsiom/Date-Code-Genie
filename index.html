@@ -89,7 +89,7 @@ section{padding:64px 0 0}
 /* mini feature */
 .mini{background:var(--navy);color:#fff;border-radius:24px;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
 .mini .pic{background:#fff;display:flex;align-items:center;justify-content:center;padding:26px}
-.mini .pic img{max-height:380px;object-fit:contain}
+.mini .pic{padding:0}.mini .pic img{width:100%;height:100%;object-fit:cover;max-height:none}
 .mini .txt{padding:38px}
 .mini h2{color:#fff;font-size:clamp(28px,3.4vw,36px);margin-bottom:12px}
 .mini p{color:#d6dae6;margin:0 0 16px}
@@ -128,6 +128,33 @@ section{padding:64px 0 0}
 .tcard h3{font-size:20px;margin-bottom:6px}
 .tcard p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
 .tcard ul{margin:0;padding-left:18px;font-size:14px}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.strip figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#ddd}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-weight:700;font-size:14.5px;background:linear-gradient(transparent,rgba(17,24,50,.85))}
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.builder .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.builder .pics img{border-radius:16px;aspect-ratio:1/1;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chips span{background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--navy)}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kind{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
+.kind b{color:var(--navy);display:block;margin-bottom:4px}
+.kind span{font-size:14px;color:var(--muted)}
+/* task manager */
+.tm-box{background:#fff;border:1px solid var(--border);border-radius:24px;display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden}
+.tm-box .pic{background:#f1f5f4;display:flex;align-items:center;justify-content:center;padding:24px}
+.tm-box .pic img{max-height:420px;border-radius:10px;box-shadow:var(--shadow)}
+.tm-box .txt{padding:34px}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 22px}
+.tm-grid div{border-left:4px solid var(--teal);padding:4px 0 4px 14px}
+.tm-grid b{display:block;color:var(--navy)}
+.tm-grid span{font-size:14px;color:var(--muted)}
+@media (max-width:980px){.strip{grid-template-columns:repeat(2,1fr)}.builder,.tm-box{grid-template-columns:1fr}}
+@media (max-width:600px){.kinds,.tm-grid{grid-template-columns:1fr}}
 
 /* faq */
 .faq details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:10px}
@@ -189,7 +216,7 @@ footer a{color:var(--brass);text-decoration:none}
       </div>
     </div>
     <div class="hero-img">
-      <img src="https://nccoukstorage.blob.core.windows.net/mercator/0001954_50mm-2-75mm-3-dual-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie dual printer labelling system">
+      <img src="images/x2-label.jpg" alt="DateCodeGenie X2 printing a use-by label">
     </div>
   </div>
 </header>
@@ -203,6 +230,17 @@ footer a{color:var(--brass);text-decoration:none}
     <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><b>Cloud managed</b><span>Update menus centrally, across sites</span></div>
   </div>
 </div>
+
+<section>
+  <div class="wrap">
+    <div class="strip">
+      <figure><img loading="lazy" src="images/wall-mount.jpg" alt="Chef taking labels from a wall-mounted DateCodeGenie"><figcaption>Wall or counter mounted</figcaption></figure>
+      <figure><img loading="lazy" src="images/x22-labels.jpg" alt="DateCodeGenie printing prep and nutrition labels"><figcaption>Prep &amp; nutrition labels at once</figcaption></figure>
+      <figure><img loading="lazy" src="images/x2-unboxed.jpg" alt="DateCodeGenie X2 with power lead and stylus" style="object-fit:contain;background:#fff"><figcaption>Arrives ready to plug in</figcaption></figure>
+      <figure><img loading="lazy" src="images/mini-tomatoes.jpg" alt="DateCodeGenie Mini on a prep bench"><figcaption>Mini: label anywhere</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -232,8 +270,8 @@ footer a{color:var(--brass);text-decoration:none}
         <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0000156_50mm-2-single-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie single printer"></div>
         <div class="body">
           <span class="tag">Counter unit</span>
-          <h3>Single Printer 50mm</h3>
-          <p>Slim stainless steel unit with one thermal printer, ideal for smaller kitchens.</p>
+          <h3>DateCodeGenie X2</h3>
+          <p>One 50mm printer in stainless steel housing that stands up to everyday kitchen use.</p>
           <ul><li>One 50mm (2") thermal printer</li><li>10" adjustable touchscreen</li><li>USB accessories</li></ul>
           <span class="sku">DCGx2-U</span>
         </div>
@@ -242,8 +280,8 @@ footer a{color:var(--brass);text-decoration:none}
         <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0000159_50mm-2-dual-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie dual 50mm printer"></div>
         <div class="body">
           <span class="tag">Counter unit</span>
-          <h3>Dual Printer 50mm</h3>
-          <p>Two printers so two labels can print at once without holding up the line.</p>
+          <h3>DateCodeGenie X22</h3>
+          <p>Two 50mm printers double your label output for busier kitchens.</p>
           <ul><li>Two 50mm (2") thermal printers</li><li>10" adjustable touchscreen</li><li>USB accessories</li></ul>
           <span class="sku">DCGx22-U</span>
         </div>
@@ -259,12 +297,12 @@ footer a{color:var(--brass);text-decoration:none}
         </div>
       </article>
       <article class="model">
-        <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0002012_datecodegenie-mini-kit-yearly-subscription_360.jpeg" alt="DateCodeGenie Mini kit"></div>
+        <div class="pic"><img loading="lazy" src="images/mini-limes.jpg" alt="DateCodeGenie Mini printing labels"></div>
         <div class="body">
           <span class="tag brass">Portable</span>
           <h3>DateCodeGenie Mini</h3>
           <p>Handheld labeller for back of house, front of house or on the move. Own the device, pay a low monthly licence.</p>
-          <ul><li>Uses 2x1, 2x2 and circle Mini labels</li><li>Software, support and updates included</li><li>Starter labels and dispenser in the kit</li></ul>
+          <ul><li>6.7" Android touchscreen</li><li>Cable-free, long-lasting battery</li><li>50×25mm and 50×50mm labels</li></ul>
           <span class="sku">DCG-Mini-U-Kit-YR</span>
         </div>
       </article>
@@ -280,7 +318,7 @@ footer a{color:var(--brass);text-decoration:none}
     </div>
     <div class="spec">
       <table>
-        <thead><tr><th></th><th>Single 50mm</th><th>Dual 50mm</th><th>Dual 50mm + 75mm</th></tr></thead>
+        <thead><tr><th></th><th>X2</th><th>X22</th><th>Dual 50mm + 75mm</th></tr></thead>
         <tbody>
           <tr><th>Printers</th><td>One 50mm (2") thermal</td><td>Two 50mm (2") thermal</td><td>One 50mm (2") + one 75mm (3") thermal</td></tr>
           <tr><th>Screen</th><td colspan="3">10" touchscreen, adjustable angle</td></tr>
@@ -298,21 +336,62 @@ footer a{color:var(--brass);text-decoration:none}
 <section>
   <div class="wrap">
     <div class="mini">
-      <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0001981_datecodegenie-mini_370.png" alt="DateCodeGenie Mini handheld label printer"></div>
+      <div class="pic"><img loading="lazy" src="images/mini-limes.jpg" alt="DateCodeGenie Mini handheld label printer"></div>
       <div class="txt">
         <span class="eyebrow">DateCodeGenie Mini</span>
-        <h2>Label anywhere, from café counter to central kitchen</h2>
-        <p>The Mini is DateCodeGenie's software-as-a-service device. You own the printer outright and pay one simple monthly licence that covers the software, support and updates.</p>
+        <h2>DateCodeGenie, now in the palm of your hand</h2>
+        <p>Label back of house, front of house or on the move. Cable-free and compact, the Mini prints clear labels instantly: no handwriting, no ink, no fuss. You own the device outright and pay one simple monthly licence covering software, support and updates.</p>
         <ul>
-          <li>1 × DCG Mini device</li>
-          <li>Box of 10 rolls of 2x1 labels</li>
-          <li>Box of 10 rolls of 2x2 labels</li>
-          <li>Label roll dispenser</li>
-          <li>1-year DateCodeGenie software</li>
-          <li>Minimum term 1 year</li>
+          <li>6.7" Android touchscreen</li>
+          <li>Long-lasting battery for a full service</li>
+          <li>7,500-label starter pack (5,000 × 50×25mm, 2,500 × 50×50mm)</li>
+          <li>Rolls of 500 (50×25mm) and 250 (50×50mm)</li>
+          <li>Training and 24/7 support</li>
+          <li>2-year warranty, extendable to 3</li>
         </ul>
         <a class="btn btn-teal" href="mailto:info@gellings.im?subject=DateCodeGenie%20Mini%20enquiry">Ask about the Mini</a>
-        <p class="note" style="margin-top:14px">An optional TaskManager subscription for kitchen checklists is also available. Ask us for details.</p>
+        <p class="note" style="margin-top:14px">Works with Task Manager for digital HACCP checklists on the same device. <a href="#task-manager" style="color:#54b2ac">See below ↓</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="builder">
+      <div>
+        <span class="eyebrow">Label builder</span>
+        <h2 style="font-size:clamp(28px,3.6vw,38px);margin-bottom:10px">Every label, exactly how you want it</h2>
+        <p style="color:var(--muted);margin:0">Use the DateCodeGenie label builder to add your own details to prep, grab-and-go, delivery and catering labels. Set it up once in the cloud portal and every device in your business prints the same.</p>
+        <div class="chips"><span>Your logo &amp; branding</span><span>Made &amp; use-by dates</span><span>Allergens</span><span>Ingredients</span><span>Nutrition info</span><span>Price</span><span>Weight</span><span>Barcodes</span><span>QR codes</span><span>Staff initials</span></div>
+        <div class="kinds">
+          <div class="kind"><b>Prep labels</b><span>Clear shelf-life and use-by dates for prepped ingredients in tubs and cold storage.</span></div>
+          <div class="kind"><b>Grab-and-go labels</b><span>Branded labels with price, ingredients, allergens and a barcode for packaged food.</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <img loading="lazy" src="images/circle-labels.jpg" alt="Circle grab-and-go labels with ingredients and barcode">
+        <img loading="lazy" src="images/grab-and-go.jpg" alt="Grab-and-go label with barcode">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="task-manager">
+  <div class="wrap">
+    <div class="tm-box">
+      <div class="pic"><img loading="lazy" src="images/task-manager.jpg" alt="Task Manager from NCCO brochure"></div>
+      <div class="txt">
+        <span class="eyebrow">Task Manager</span>
+        <h2 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:10px">Digitise food safety &amp; HACCP</h2>
+        <p style="color:var(--muted);margin:0">Swap paper records for digital checklists your team completes on a tablet, phone or the DateCodeGenie Mini.</p>
+        <div class="tm-grid">
+          <div><b>Forms &amp; checklists</b><span>Build HACCP forms and guide staff through daily tasks.</span></div>
+          <div><b>Task scheduling</b><span>Set recurring checks with start and finish times.</span></div>
+          <div><b>Temperature monitoring</b><span>Get alerts when fridges or freezers go out of range.</span></div>
+          <div><b>Analytics &amp; reporting</b><span>See every site's records in one dashboard.</span></div>
+        </div>
+        <a class="btn btn-navy" href="mailto:info@gellings.im?subject=Task%20Manager%20enquiry">Ask about Task Manager</a>
       </div>
     </div>
   </div>
@@ -391,6 +470,7 @@ footer a{color:var(--brass);text-decoration:none}
     <details><summary>Can I use DateCodeGenie labels in the Mini?</summary><p>The Mini has its own label rolls (2x1, 2x2 and circle). The counter units use the standard DateCodeGenie rolls. The filter above shows which labels fit which device.</p></details>
     <details><summary>Will removable labels leave a mess on my containers?</summary><p>No. Removable labels use a mild adhesive designed to come off completely before washing, without leaving residue.</p></details>
     <details><summary>Can menus be managed across more than one site?</summary><p>Yes. DateCodeGenie is cloud based, so menu items, shelf lives and allergen information can be updated centrally and sent to every device.</p></details>
+    <details><summary>What warranty and support do I get?</summary><p>The Mini comes with a 2-year warranty, extendable to 3 years when ordering, plus training and 24/7 support. The stainless steel counter units carry a 2-year warranty.</p></details>
     <details><summary>Do you supply labels on a regular order?</summary><p>Yes. Labels can be added to your regular Gellings delivery, so you never run short. Call us to set it up.</p></details>
   </div>
 </section>
