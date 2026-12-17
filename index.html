@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DateCodeGenie Food Labelling | Gellings Isle of Man</title>
+<meta name="description" content="DateCodeGenie automated food labelling systems, the DCG Mini, labels and temperature probes, supplied in the Isle of Man by Gellings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2340; --navy-deep:#111832; --teal:#54b2ac; --teal-soft:#e6f4f3; --brass:#c9a35c;
+  --cream:#faf9f6; --ink:#1c2233; --muted:#5d6475; --border:#e8e6df; --white:#fff;
+  --shadow:0 14px 34px -18px rgba(17,24,50,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Fraunces',serif;color:var(--navy);line-height:1.15;margin:0}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+
+/* top */
+.top{background:var(--navy-deep);color:#d6dae6;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.top a{color:var(--brass);font-weight:600;text-decoration:none}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,54px);margin-bottom:16px}
+.hero h1 span{color:var(--teal)}
+.hero p{font-size:18px;color:#d6dae6;margin:0 0 26px;max-width:560px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{background:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hero-img img{border-radius:12px;width:100%;aspect-ratio:1/1;object-fit:contain}
+.tm{font-size:.55em;vertical-align:super}
+
+/* benefits */
+.benefits{margin-top:-34px;position:relative;z-index:2}
+.benefits .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ben{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow);text-align:center}
+.ben svg{width:30px;height:30px;color:var(--teal);margin:0 auto 8px}
+.ben b{display:block;color:var(--navy);font-size:15px}
+.ben span{font-size:13px;color:var(--muted)}
+
+section{padding:64px 0 0}
+.head{max-width:720px;margin-bottom:28px}
+.head h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+.head p{color:var(--muted);margin:0}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:'Fraunces',serif;font-size:28px;color:var(--brass);display:block;line-height:1;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.model{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.model .pic{background:#fff;padding:16px;border-bottom:1px solid var(--border)}
+.model .pic img{aspect-ratio:1/1;object-fit:contain;width:100%}
+.model .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--teal-soft);color:#2d7e78}
+.tag.brass{background:#f6eedf;color:#8a6a2c}
+.model h3{font-size:19px}
+.model p{margin:0;font-size:14.5px;color:var(--muted)}
+.model ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink)}
+.model ul li{margin:3px 0}
+.model .sku{margin-top:auto;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+
+/* spec table */
+.spec{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:auto}
+.spec table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+.spec th,.spec td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.spec thead th{background:var(--navy);color:#fff;font-weight:600}
+.spec tbody th{color:var(--navy);font-weight:600;width:22%}
+.spec tr:last-child td,.spec tr:last-child th{border-bottom:0}
+
+/* mini feature */
+.mini{background:var(--navy);color:#fff;border-radius:24px;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
+.mini .pic{background:#fff;display:flex;align-items:center;justify-content:center;padding:26px}
+.mini .pic img{max-height:380px;object-fit:contain}
+.mini .txt{padding:38px}
+.mini h2{color:#fff;font-size:clamp(28px,3.4vw,36px);margin-bottom:12px}
+.mini p{color:#d6dae6;margin:0 0 16px}
+.mini ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mini li{padding-left:24px;position:relative;font-size:15px}
+.mini li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.note{font-size:13px;color:#aeb5c8}
+
+/* labels */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{appearance:none;border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lab{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lab img{aspect-ratio:1/1;object-fit:contain;padding:12px;border-bottom:1px solid var(--border);background:#fff}
+.lab .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lab h3{font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:var(--navy)}
+.lab p{margin:0;font-size:13.5px;color:var(--muted)}
+.lab .fits{margin-top:auto;font-size:12px;font-weight:700;color:#2d7e78}
+.lab[hidden]{display:none}
+
+/* label types */
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:26px}
+.type{background:#fff;border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:14px;padding:16px}
+.type:nth-child(2){border-top-color:var(--brass)}
+.type:nth-child(3){border-top-color:var(--navy)}
+.type:nth-child(4){border-top-color:#8fb9d9}
+.type:nth-child(5){border-top-color:#7aa36a}
+.type b{display:block;color:var(--navy);margin-bottom:4px}
+.type span{font-size:13.5px;color:var(--muted)}
+
+/* temp */
+.temp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tcard{background:#fff;border:1px solid var(--border);border-radius:18px;display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px;align-items:start}
+.tcard img{aspect-ratio:1/1;object-fit:contain}
+.tcard h3{font-size:20px;margin-bottom:6px}
+.tcard p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+.tcard ul{margin:0;padding-left:18px;font-size:14px}
+
+/* faq */
+.faq details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--teal);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--muted)}
+
+/* cta */
+.cta{margin-top:64px;background:linear-gradient(135deg,var(--teal) 0%,#3d9690 100%);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px}
+.cta h2{color:#fff;font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+.cta p{margin:0;color:#eafaf8}
+.cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn-white{background:#fff;color:var(--navy)}
+
+footer{background:var(--navy-deep);color:#c5cbd9;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--brass);text-decoration:none}
+.small{font-size:12px;color:#8e96ab;margin-top:8px}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-img{max-width:420px}
+  .benefits .grid{grid-template-columns:repeat(3,1fr)}
+  .steps,.models,.labels{grid-template-columns:repeat(2,1fr)}
+  .types{grid-template-columns:repeat(3,1fr)}
+  .mini{grid-template-columns:1fr}
+  .temp{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .benefits{margin-top:-24px}
+  .benefits .grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.models,.labels,.types{grid-template-columns:1fr}
+  .labels{grid-template-columns:repeat(2,1fr)}
+  .mini .txt{padding:26px}
+  .mini ul{grid-template-columns:1fr}
+  .tcard{grid-template-columns:1fr}
+  .tcard img{max-width:180px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>DateCodeGenie<span class="tm">®</span> food labelling, supplied and supported in the Isle of Man</span>
+  <a href="tel:01624671200">Call 01624 671200</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Kitchen labelling made simple</span>
+      <h1>DateCodeGenie<span class="tm">®</span> <span>food labelling</span></h1>
+      <p>Print accurate use-by, prep and allergen labels at the touch of a button. A cloud-managed labelling system that saves time, supports food safety and cuts waste, from a single café to a multi-site kitchen.</p>
+      <div class="btns">
+        <a class="btn btn-teal" href="#models">See the models ↓</a>
+        <a class="btn btn-ghost" href="mailto:info@gellings.im?subject=DateCodeGenie%20enquiry">Ask for a demo</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://nccoukstorage.blob.core.windows.net/mercator/0001954_50mm-2-75mm-3-dual-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie dual printer labelling system">
+    </div>
+  </div>
+</header>
+
+<div class="wrap benefits">
+  <div class="grid">
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Saves time</b><span>Labels in seconds, no handwriting</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Food safety</b><span>Correct dates and allergens every time</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><b>Less waste</b><span>Clear rotation, fewer binned items</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9"/></svg><b>Accountability</b><span>Know who prepped what, and when</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><b>Cloud managed</b><span>Update menus centrally, across sites</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">How it works</span>
+      <h2>From prep to label in four taps</h2>
+      <p>Your menu items, shelf lives and allergens are set up once. Staff simply pick the item and the label prints with the right dates already worked out.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Set up your menu</h3><p>Items, shelf lives and allergen details are loaded and managed centrally from the cloud.</p></div>
+      <div class="step"><h3>Tap the item</h3><p>On the 10" touchscreen, staff choose what they've prepared. No dates to work out.</p></div>
+      <div class="step"><h3>Print the label</h3><p>The built-in thermal printer prints the prep, use-by and allergen info straight away.</p></div>
+      <div class="step"><h3>Stick and rotate</h3><p>Clear, consistent labels make first-in, first-out easy and keep you audit-ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The range</span>
+      <h2>Choose your DateCodeGenie</h2>
+      <p>Stainless steel counter units for busy kitchens, or the portable Mini for front of house and on the move.</p>
+    </div>
+    <div class="models">
+      <article class="model">
+        <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0000156_50mm-2-single-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie single printer"></div>
+        <div class="body">
+          <span class="tag">Counter unit</span>
+          <h3>Single Printer 50mm</h3>
+          <p>Slim stainless steel unit with one thermal printer, ideal for smaller kitchens.</p>
+          <ul><li>One 50mm (2") thermal printer</li><li>10" adjustable touchscreen</li><li>USB accessories</li></ul>
+          <span class="sku">DCGx2-U</span>
+        </div>
+      </article>
+      <article class="model">
+        <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0000159_50mm-2-dual-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie dual 50mm printer"></div>
+        <div class="body">
+          <span class="tag">Counter unit</span>
+          <h3>Dual Printer 50mm</h3>
+          <p>Two printers so two labels can print at once without holding up the line.</p>
+          <ul><li>Two 50mm (2") thermal printers</li><li>10" adjustable touchscreen</li><li>USB accessories</li></ul>
+          <span class="sku">DCGx22-U</span>
+        </div>
+      </article>
+      <article class="model">
+        <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0001954_50mm-2-75mm-3-dual-printer-automated-labelling-solution-with-usb_360.jpeg" alt="DateCodeGenie dual 50mm and 75mm printer"></div>
+        <div class="body">
+          <span class="tag">Counter unit</span>
+          <h3>Dual Printer 50mm + 75mm</h3>
+          <p>A 50mm and a 75mm printer, so you can run day labels and larger grab-and-go labels side by side.</p>
+          <ul><li>50mm (2") + 75mm (3") printers</li><li>10" adjustable touchscreen</li><li>USB accessories</li></ul>
+          <span class="sku">DCGx23-U</span>
+        </div>
+      </article>
+      <article class="model">
+        <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0002012_datecodegenie-mini-kit-yearly-subscription_360.jpeg" alt="DateCodeGenie Mini kit"></div>
+        <div class="body">
+          <span class="tag brass">Portable</span>
+          <h3>DateCodeGenie Mini</h3>
+          <p>Handheld labeller for back of house, front of house or on the move. Own the device, pay a low monthly licence.</p>
+          <ul><li>Uses 2x1, 2x2 and circle Mini labels</li><li>Software, support and updates included</li><li>Starter labels and dispenser in the kit</li></ul>
+          <span class="sku">DCG-Mini-U-Kit-YR</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Specifications</span>
+      <h2>Counter units at a glance</h2>
+    </div>
+    <div class="spec">
+      <table>
+        <thead><tr><th></th><th>Single 50mm</th><th>Dual 50mm</th><th>Dual 50mm + 75mm</th></tr></thead>
+        <tbody>
+          <tr><th>Printers</th><td>One 50mm (2") thermal</td><td>Two 50mm (2") thermal</td><td>One 50mm (2") + one 75mm (3") thermal</td></tr>
+          <tr><th>Screen</th><td colspan="3">10" touchscreen, adjustable angle</td></tr>
+          <tr><th>Housing</th><td colspan="3">Kitchen-grade 304 stainless steel</td></tr>
+          <tr><th>Dimensions</th><td colspan="3">12" W × 9.5" D × 10.25" H (approx. 305 × 241 × 260mm)</td></tr>
+          <tr><th>Connectivity</th><td colspan="3">USB, for DateCodeGenie accessories such as the Bluetooth temperature probe</td></tr>
+          <tr><th>Warranty</th><td colspan="3">2 years</td></tr>
+          <tr><th>Product code</th><td>DCGx2-U</td><td>DCGx22-U</td><td>DCGx23-U</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="mini">
+      <div class="pic"><img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0001981_datecodegenie-mini_370.png" alt="DateCodeGenie Mini handheld label printer"></div>
+      <div class="txt">
+        <span class="eyebrow">DateCodeGenie Mini</span>
+        <h2>Label anywhere, from café counter to central kitchen</h2>
+        <p>The Mini is DateCodeGenie's software-as-a-service device. You own the printer outright and pay one simple monthly licence that covers the software, support and updates.</p>
+        <ul>
+          <li>1 × DCG Mini device</li>
+          <li>Box of 10 rolls of 2x1 labels</li>
+          <li>Box of 10 rolls of 2x2 labels</li>
+          <li>Label roll dispenser</li>
+          <li>1-year DateCodeGenie software</li>
+          <li>Minimum term 1 year</li>
+        </ul>
+        <a class="btn btn-teal" href="mailto:info@gellings.im?subject=DateCodeGenie%20Mini%20enquiry">Ask about the Mini</a>
+        <p class="note" style="margin-top:14px">An optional TaskManager subscription for kitchen checklists is also available. Ask us for details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="labels">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Labels</span>
+      <h2>The right label for every job</h2>
+      <p>Genuine DateCodeGenie direct thermal labels: no ink, no ribbons. Choose the adhesive to suit how the container is used.</p>
+    </div>
+    <div class="types">
+      <div class="type"><b>Removable</b><span>Peels off cleanly before washing, no sticky residue on tubs.</span></div>
+      <div class="type"><b>Dissolvable</b><span>Dissolves fully in warm water. Mini only.</span></div>
+      <div class="type"><b>Permanent</b><span>Strong hold for packaged and grab-and-go food.</span></div>
+      <div class="type"><b>Clear</b><span>Premium see-through look, tear and water resistant, recyclable PP.</span></div>
+      <div class="type"><b>Compostable</b><span>Home and industrial compostable, for compostable packaging.</span></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter labels">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All labels</button>
+      <button class="chip" type="button" data-f="counter" aria-pressed="false">Counter units</button>
+      <button class="chip" type="button" data-f="mini" aria-pressed="false">Mini</button>
+      <button class="chip" type="button" data-f="eco" aria-pressed="false">Compostable &amp; clear</button>
+    </div>
+    <div class="labels" id="labels-grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Temperature probes</span>
+      <h2>Go paperless with temperature records</h2>
+      <p>Add the temperature module and a Bluetooth probe, and every reading is recorded, stored and ready for the EHO, with no paper sheets to fill in.</p>
+    </div>
+    <div class="temp">
+      <div class="tcard">
+        <img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0001902_temptest-blue-accurate-thermometer-with-bluetooth_360.jpeg" alt="TempTest Blue Bluetooth thermometer">
+        <div>
+          <h3>TempTest Blue Bluetooth Thermometer</h3>
+          <p>Probe the food, press the button, and the reading goes straight to your DateCodeGenie.</p>
+          <ul>
+            <li>True temperature in 2–3 seconds</li>
+            <li>Accurate to about ±0.4°C (±0.7°F)</li>
+            <li>Waterproof to IP67, stainless steel probe</li>
+            <li>Calibration certified, auto-rotating display</li>
+            <li>Up to 1,000 hours battery (2 × AAA)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tcard">
+        <img loading="lazy" src="https://nccoukstorage.blob.core.windows.net/mercator/0001805_temperature-probe-module-licence-lifetime_360.jpeg" alt="Temperature probe module licence">
+        <div>
+          <h3>Temperature Probe Module</h3>
+          <p>A lifetime software add-on for your DateCodeGenie. Record, analyse and store every temperature check in one place.</p>
+          <ul>
+            <li>One-off lifetime licence</li>
+            <li>Replaces paper temperature logs</li>
+            <li>Records on hand for audits and inspections</li>
+            <li>Also available with the DateCodeGenie Lite tablet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <details><summary>Do I need ink or ribbons?</summary><p>No. DateCodeGenie uses direct thermal labels, so the only thing you ever reorder is labels.</p></details>
+    <details><summary>Can I use DateCodeGenie labels in the Mini?</summary><p>The Mini has its own label rolls (2x1, 2x2 and circle). The counter units use the standard DateCodeGenie rolls. The filter above shows which labels fit which device.</p></details>
+    <details><summary>Will removable labels leave a mess on my containers?</summary><p>No. Removable labels use a mild adhesive designed to come off completely before washing, without leaving residue.</p></details>
+    <details><summary>Can menus be managed across more than one site?</summary><p>Yes. DateCodeGenie is cloud based, so menu items, shelf lives and allergen information can be updated centrally and sent to every device.</p></details>
+    <details><summary>Do you supply labels on a regular order?</summary><p>Yes. Labels can be added to your regular Gellings delivery, so you never run short. Call us to set it up.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Want to see DateCodeGenie in your kitchen?</h2>
+      <p>Talk to Gellings for prices, a demo and label supply across the Isle of Man.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-white" href="tel:01624671200">Call 01624 671200</a>
+      <a class="btn btn-navy" href="mailto:info@gellings.im?subject=DateCodeGenie%20enquiry">Email us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© Gellings · Unit 4 Kirby Farm Industrial Estate, Braddan, Isle of Man IM4 4LA
+      <div class="small">DateCodeGenie® is a registered trademark of its owner. Product images courtesy of NCCO International.</div>
+    </div>
+    <span><a href="tel:01624671200">01624 671200</a> · <a href="mailto:info@gellings.im">info@gellings.im</a></span>
+  </div>
+</footer>
+
+<script>
+const IMG='https://nccoukstorage.blob.core.windows.net/mercator/';
+const LABELS=[
+  {n:'Removable 2" × 2" Blank',d:'50 × 50mm white, semi-gloss. 750 labels/roll, 2 rolls/pack.',i:'0000203_removable-50mm-x-50mm-2-x-2-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 1" Blank',d:'50 × 25mm white, mild removable adhesive.',i:'0000200_removable-50mm-x-25mm-2-x-1-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" Circle Blank',d:'50mm circle, removes cleanly with no residue.',i:'0000196_removable-50mm-2-circle-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 3" Blank',d:'50 × 75mm white removable label.',i:'0001295_removable-50mm-x-75mm-2-x-3-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 4" Blank',d:'50 × 100mm white removable label.',i:'0000197_removable-50mm-x-100mm-2-x-4-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 6" Blank',d:'50 × 150mm white removable label.',i:'0000475_removable-50mm-x-150mm-2-x-6-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 2" Colour Coded',d:'Day-of-the-week colours. 750 labels/roll.',i:'0001292_removable-50mm-x-50mm-2-x-2-colour-coded-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Removable 2" × 1" Colour Coded',d:'Day-of-the-week colours, 50 × 25mm.',i:'0001288_removable-50mm-x-25mm-2-x-1-colour-coded-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Permanent 2" × 4" Blank',d:'50 × 100mm white, semi-gloss. 250 labels/roll.',i:'0000608_permanent-50mm-x-100mm-2-x-4-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Permanent 2" × 10" Blank',d:'50 × 250mm for full ingredient and nutrition labels.',i:'0001298_permanent-50mm-x-250mm-2-x-10-blank-datecodegenie-label_360.jpeg',f:'counter'},
+  {n:'Clear Permanent 2" × 6"',d:'Tear and water resistant, recyclable PP. 165 labels/roll.',i:'0001941_datecodegenie-50mm-x-150mm-2-x-6-clear-blank-permanent-labels_360.jpeg',f:'counter eco'},
+  {n:'Clear Permanent 3" Circle',d:'75mm clear circle for a premium packaged look.',i:'0001942_datecodegenie-75mm-3-circle-clear-blank-permanent-labels_360.jpeg',f:'counter eco'},
+  {n:'Compostable 2" × 6"',d:'Home and industrial compostable. 165 labels/roll.',i:'0001946_datecodegenie-50mm-x-150mm-2-x-6-compostable-labels_360.jpeg',f:'counter eco'},
+  {n:'Compostable 3" Circle',d:'75mm compostable label for grab-and-go packaging.',i:'0001945_datecodegenie-75mm-3-compostable-label_360.jpeg',f:'counter eco'},
+  {n:'Mini Removable 2" × 2" Blank',d:'50 × 50mm, 10 rolls per pack.',i:'0001983_datecodegenie-mini-labels-removable-50mm-x-50mm-2-x-2-blank_360.jpeg',f:'mini'},
+  {n:'Mini Removable 2" × 1" Blank',d:'50 × 25mm, 10 rolls per pack.',i:'0001982_datecodegenie-mini-labels-removable-50mm-x-25mm-2-x-1-blank_360.jpeg',f:'mini'},
+  {n:'Mini Removable 2" Circle',d:'50mm circle, 10 rolls per pack.',i:'0002034_datecodegenie-mini-labels-removable-50mm-2-circle-blank_360.jpeg',f:'mini'},
+  {n:'Mini Dissolvable 2" × 2"',d:'Dissolves in warm water. 150 labels/roll, 10 rolls/pack.',i:'0001984_datecodegenie-mini-labels-dissolvable-50mm-x-50mm-2-x-2-blank_360.jpeg',f:'mini'},
+  {n:'Mini Colour Coded 2" × 2"',d:'Day-of-the-week colours for the Mini.',i:'0002055_datecodegenie-mini-labels-removable-50mm-x-50mm-2x2-colour-coded_360.jpeg',f:'mini'},
+  {n:'Mini Colour Coded 2" × 1"',d:'Day-of-the-week colours, 50 × 25mm.',i:'0002056_datecodegenie-mini-labels-removable-50mm-x-25mm-2x1-colour-coded_360.jpeg',f:'mini'}
+];
+const grid=document.getElementById('labels-grid');
+grid.innerHTML=LABELS.map(l=>`<article class="lab" data-f="${l.f}"><img loading="lazy" src="${IMG+l.i}" alt="${l.n}"><div class="b"><h3>${l.n}</h3><p>${l.d}</p><span class="fits">${l.f.includes('mini')?'Fits: DateCodeGenie Mini':'Fits: counter units'}</span></div></article>`).join('');
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const f=b.dataset.f;
+  grid.querySelectorAll('.lab').forEach(a=>{a.hidden=!(f==='all'||a.dataset.f.split(' ').includes(f))});
+});
+</script>
+<script src="https://johno78.github.io/site-kit/gellings-bar.js" defer></script>
+</body>
+</html>
